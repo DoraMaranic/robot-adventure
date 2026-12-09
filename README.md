@@ -29,7 +29,27 @@ frontend/           Next.js aplikacija
 
 ## Pokretanje
 
-### Backend
+### Brzo pokretanje (sve odjednom)
+
+Skripta pri prvom pokretanju postavi `.venv`, `node_modules` i `.env` datoteke, a zatim pokrene backend i frontend. `Ctrl+C` gasi oba servera.
+
+Windows (PowerShell):
+
+```powershell
+.\startup.ps1
+```
+
+Git Bash / Linux / macOS:
+
+```bash
+./startup.sh
+```
+
+Portovi se mogu promijeniti: `.\startup.ps1 -BackendPort 8001 -FrontendPort 3001` ili `BACKEND_PORT=8001 FRONTEND_PORT=3001 ./startup.sh`.
+
+### Ručno pokretanje
+
+#### Backend
 
 Potreban je Python 3.12+.
 
@@ -51,7 +71,7 @@ pytest
 ruff check .
 ```
 
-### Frontend
+#### Frontend
 
 Potreban je Node.js 20+.
 

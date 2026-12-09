@@ -34,6 +34,7 @@ fi
 
 # --- Pokretanje ---
 cleanup() {
+  trap - EXIT INT TERM
   echo
   echo ">> Gasim servere..."
   for pid in ${BACKEND_PID:-} ${FRONTEND_PID:-}; do
