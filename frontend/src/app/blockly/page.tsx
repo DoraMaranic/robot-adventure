@@ -24,12 +24,13 @@ export default function BlocklyPage() {
   const workspaceRef = useRef<WorkspaceSvg | null>(null);
   const [program, setProgram] = useState("");
 
-  useEffect(() => {
+    useEffect(() => {
     let workspace: WorkspaceSvg | null = null;
+    let cancelled = false;
 
     // Blockly se učitava tek u pregledniku jer treba DOM.
     import("blockly").then((Blockly) => {
-      if (!editorRef.current) return;
+      if (cancelled || !editorRef.current) return;
       Blockly.common.defineBlocksWithJsonArray(BLOCKS);
       workspace = Blockly.inject(editorRef.current, { toolbox: TOOLBOX, renderer: "zelos", trashcan: true });
       workspaceRef.current = workspace;
@@ -42,7 +43,10 @@ export default function BlocklyPage() {
       start.moveBy(40, 40);
     });
 
-    return () => workspace?.dispose();
+    return () => {
+      cancelled = true;
+      workspace?.dispose();
+    };
   }, []);
 
   const showProgram = () => {
