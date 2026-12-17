@@ -3,7 +3,7 @@
 import type { Block, WorkspaceSvg } from "blockly";
 import { useEffect, useRef, useState } from "react";
 
-import { BLOCKS, TOOLBOX } from "./blocks";
+import { BLOCKS, TOOLBOX } from "@/components/BlocklyEditor/blocks";
 
 // Pretvara blokove u tekst, npr. "idi naprijed, ponovi 3 puta [okreni se lijevo]".
 function describe(block: Block | null): string[] {

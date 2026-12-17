@@ -1,0 +1,82 @@
+.map {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.grid {
+    display: grid;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cell {
+    position: relative;
+    aspect-ratio: 1;
+    background-size: cover;
+    background-position: center;
+}
+
+.sprite {
+    position: absolute;
+    inset: 6%;
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+/* Zastavica na cilju lagano se njiše. */
+.goal {
+    transform-origin: 50% 100%;
+    animation: sway 1.6s ease-in-out infinite;
+}
+
+.robotSlot {
+    position: absolute;
+    padding: 1%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.robot {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+/* Udario je u prepreku: trese se. */
+.bump {
+    animation: bump 0.45s ease-in-out;
+}
+
+/* Stigao je na cilj: poskakuje. */
+.happy {
+    animation: happy 0.6s ease-in-out infinite;
+}
+
+@keyframes bump {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    25% { translate: -8% 0; rotate: -6deg; }
+    50% { translate: 8% 0; rotate: 6deg; }
+    75% { translate: -4% 0; rotate: -3deg; }
+}
+
+@keyframes sway {
+    0%, 100% { rotate: -4deg; }
+    50% { rotate: 4deg; }
+}
+
+@keyframes happy {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bump, .happy, .goal { animation: none; }
+}
