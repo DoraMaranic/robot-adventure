@@ -1,30 +1,24 @@
-import { Suspense } from "react";
-
-import { apiGet, type HealthResponse } from "@/lib/api";
-
-async function BackendStatus() {
-  let status: string;
-  try {
-    const health = await apiGet<HealthResponse>("/health");
-    status = `${health.app}: ${health.status}`;
-  } catch {
-    status = "Backend nije dostupan";
-  }
-  return <>{status}</>;
-}
+import styles from "./page.module.css";
 
 export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-8 text-center">
-      <h1 className="text-4xl font-bold">RoboPathFinder</h1>
-      <p className="max-w-md text-lg text-zinc-600 dark:text-zinc-400">
-        Složi blokove naredbi i dovedi robota do cilja!
-      </p>
-      <p className="rounded bg-zinc-100 px-3 py-1 font-mono text-sm dark:bg-zinc-800">
-        <Suspense fallback="Provjeravam backend…">
-          <BackendStatus />
-        </Suspense>
-      </p>
-    </main>
-  );
+    return (
+        <div className={styles.homepage}>
+          <header className={styles.header}>
+            <p className={styles.name}>RoboPathFinder</p>
+            <nav className={styles.headerNav}>
+              <a href="#" className={styles.about}>O igri</a>
+              <a href="#" className={styles.login}>Prijavi se</a>
+              <a href="#" className={styles.register}>Registracija</a>
+            </nav>
+          </header>
+
+          <main className={styles.mainPage}>
+            <div className={styles.mainPageContent}>
+              <h1>RoboPath <span>Finder</span></h1>
+              <p>Avantura te čeka!</p>
+              <button className={styles.startButton}>Započni avanturu</button>
+            </div>
+          </main>
+        </div>
+    );
 }
