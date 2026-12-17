@@ -1,31 +1,17 @@
-from fastapi import APIRouter, HTTPException
+from typing import Annotated
 
-from app.schemas.level import Level, Position
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app import schemas
+from app.db.session import get_db
+from app.services import levels as service
 
 router = APIRouter(prefix="/levels", tags=["levels"])
 
-# Privremeni podaci dok se ne spoji Supabase baza.
-_LEVELS: list[Level] = [
-    Level(
-        id=1,
-        name="Prvi koraci",
-        difficulty=1,
-        width=5,
-        height=1,
-        start=Position(x=0, y=0),
-        goal=Position(x=4, y=0),
-    ),
-]
+Db = Annotated[Session, Depends(get_db)]
 
 
-@router.get("", response_model=list[Level])
-def list_levels() -> list[Level]:
-    return _LEVELS
-
-
-@router.get("/{level_id}", response_model=Level)
-def get_level(level_id: int) -> Level:
-    for level in _LEVELS:
-        if level.id == level_id:
-            return level
-    raise HTTPException(status_code=404, detail="Nivo nije pronađen")
+@router.get("/{level_id}", response_model=schemas.Level, summary="Level po ID-u")
+def get_level(level_id: int, db: Db) -> schemas.Level:
+    return service.level_to_schema(service.get_level(db, level_id))

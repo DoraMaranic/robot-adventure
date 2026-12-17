@@ -1,0 +1,25 @@
+# Lokalna PostgreSQL baza za razvoj (Supabase u produkciji je isto Postgres).
+# Pokretanje: docker compose up -d db
+# Podaci ostaju u volumenu "robo-db-data"; brisanje: docker compose down -v
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: robopathfinder-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: robo
+      POSTGRES_PASSWORD: robo
+      POSTGRES_DB: robopathfinder
+    ports:
+      # 5440 da se ne sudari s lokalno instaliranim Postgresom (5432+)
+      - "5440:5432"
+    volumes:
+      - robo-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U robo -d robopathfinder"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  robo-db-data:
