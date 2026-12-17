@@ -1,0 +1,53 @@
+.level {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: clamp(24px, 3.5vw, 55px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--yellow);
+    color: var(--space-blue);
+    border: 2px solid #fff0ad;
+    font-family: var(--font-nunito), sans-serif;
+    font-size: clamp(14px, 1.8vw, 26px);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #ad7520;
+    transition: transform 0.2s ease;
+}
+
+.level:not(:disabled):hover {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.lockIcon {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background-color: var(--space-blue);
+    border-radius: 50%;
+    padding: 4px;
+    color: white;
+}
+
+.tutorial {
+    background-color: var(--turquoise);
+    color: var(--space-blue);
+    border-color: var(--turquoise-hover);
+    box-shadow: 0 4px 0 #16887f;
+}
+
+.locked {
+    background-color: #68758b;
+    color: white;
+    border-color: #a0aec0;
+    box-shadow: 0 4px 0 #344158;
+    cursor: not-allowed;
+}
+
+.tutorialIcon {
+    width: 55%;
+    height: 55%;
+}

@@ -95,7 +95,7 @@
     font-size: 2.5vw;
     font-weight: 500;
 }
-.mainPageContent button{
+.mainPageContent .startButton{
     background-color: var(--yellow);
     color: var(--space-blue);
     font-size: 20px;
@@ -106,11 +106,11 @@
     cursor: pointer;
     transition: 0.2s ease;
 }
-.mainPageContent button:hover{
+.mainPageContent .startButton:hover{
     background-color: var(--yellow-hover);
     transform: scale(1.05);
 }
-.mainPageContent button:active {
+.mainPageContent .startButton:active {
     transform: scale(0.95);
 }
 
@@ -130,7 +130,7 @@
         font-size: 25px;
     }
 
-    .mainPageContent button{
+    .mainPageContent .startButton{
         font-size: 16px;
         padding: 12px 20px;
     }
@@ -190,14 +190,14 @@
     .mainPageContent p{
         font-size: 4.5vh;
     }
-    .mainPageContent button{
+    .mainPageContent .startButton{
         font-size: 14px;
         padding: 8px 18px;
     }
 }
 
 @media (min-width: 1600px){
-    .mainPageContent button{
+    .mainPageContent .startButton{
         font-size: 28px;
         padding: 25px 45px;
         border-radius: 25px;
@@ -271,7 +271,7 @@
     .mainPageContent p{
         font-size: 18px;
     }
-    .mainPageContent button{
+    .mainPageContent .startButton{
         font-size: 14px;
         padding: 10px 20px;
     }
