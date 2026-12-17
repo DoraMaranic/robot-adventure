@@ -1,0 +1,99 @@
+.planet{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+}
+.planetImage{
+    width: clamp(70px, 17vw, 320px);
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+.planetName {
+    font-size: clamp(14px, 1.5vw, 26px);
+    font-weight: 800;
+    font-family: var(--font-nunito);
+    background-color: rgba(24, 35, 72, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 5px 25px;
+    margin-top: 10px;
+}
+
+.imageContainer{
+    position: relative;
+}
+
+
+.locked .planetImage{
+    filter: brightness(0.55) saturate(0.65);
+}
+.locked{
+    cursor: not-allowed;
+}
+.lockIcon{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(24, 35, 72, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    padding: clamp(6px, 1vw, 14px);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.locked .planetName{
+    opacity: 0.65;
+}
+
+
+.planet:not(.locked):hover .planetImage,
+.selected .planetImage{
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 18px rgba(64, 217, 203, 0.7));
+}
+
+.selected .planetName{
+    color: var(--turquoise);
+    border-color: var(--turquoise);
+}
+
+.planet:disabled{
+    cursor: not-allowed;
+}
+
+
+@media (max-width: 900px) {
+    .planetName{
+        font-size: clamp(12px, 2vw, 18px);
+        padding: 3px 12px;
+        margin-top: 5px;
+    }
+    .planetImage{
+        width: clamp(60px, 18vw, 160px);
+    }
+}
+
+@media (orientation: portrait){
+    .planetImage{
+        width: clamp(80px, min(29vw, 13dvh), 200px);
+        transform: scale(1.15);
+    }
+    .planetName{
+        font-size: clamp(14px, 2.5vw, 22px);
+        padding: 2px 12px;
+        margin-top: 2px;
+    }
+    .planet:not(.locked):hover .planetImage,
+    .selected .planetImage {
+        transform: scale(1.25);
+    }
+}

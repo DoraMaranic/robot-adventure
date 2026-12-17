@@ -1,0 +1,112 @@
+.levelMapPage{
+    height: 100dvh;
+    background-color: var(--space-blue);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    position: relative;
+    isolation: isolate;
+}
+.levelMapPage::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(25px);
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+}
+.mapImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
+}
+
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: rgba(24, 35, 72, 0.85);
+    height: 49px;
+    flex-shrink: 0;
+    padding: 0 5%;
+}
+
+.name{
+    font-size: clamp(18px, 2vw, 30px);
+    font-weight: 800;
+    color: var(--turquoise);
+    font-family: var(--font-nunito), sans-serif;
+    position: absolute;
+    left: 7%;
+}
+
+.backButton{
+    position: absolute;
+    left: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 5px;
+}
+
+.backButton:hover{
+    color: var(--turquoise);
+}
+
+.title{
+    font-family: var(--font-nunito), sans-serif;
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 900;
+}
+
+.mainPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+    padding: 8px;
+}
+
+.levelsContainer {
+    position: relative;
+    height: auto;
+    width: min(100%, calc((100dvh - 65px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 900px) {
+    .name {
+        display: none;
+    }
+
+    .header {
+        padding: 6px;
+    }
+
+    .mainPage {
+        padding: 5px;
+    }
+
+    .mapImage {
+        border-radius: 8px;
+    }
+}
+
+@media (orientation: portrait) {
+    .levelsContainer {
+        width: 100%;
+        height: auto;
+    }
+    .mainPage {
+        padding-bottom: 15px;
+    }
+}

@@ -1,4 +1,5 @@
 import styles from "./page.module.css";
+import Link from "next/link";
 
 export default function Home() {
     return (
@@ -16,7 +17,7 @@ export default function Home() {
             <div className={styles.mainPageContent}>
               <h1>RoboPath <span>Finder</span></h1>
               <p>Avantura te čeka!</p>
-              <button className={styles.startButton}>Započni avanturu</button>
+              <Link href="/planets" className={styles.startButton}>Započni avanturu</Link>
             </div>
           </main>
         </div>
