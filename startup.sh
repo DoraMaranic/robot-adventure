@@ -17,16 +17,30 @@ if [ ! -d .venv ]; then
   if command -v python3 >/dev/null 2>&1; then python3 -m venv .venv; else python -m venv .venv; fi
 fi
 if [ -f .venv/Scripts/python.exe ]; then VENV_BIN=".venv/Scripts"; else VENV_BIN=".venv/bin"; fi
-if [ ! -x "$VENV_BIN/fastapi" ] && [ ! -f "$VENV_BIN/fastapi.exe" ]; then
-  echo ">> Instaliram backend ovisnosti..."
-  "$VENV_BIN/python" -m pip install -q --upgrade pip
-  "$VENV_BIN/python" -m pip install -q -r requirements-dev.txt
+echo ">> Provjeravam backend ovisnosti..."
+"$VENV_BIN/python" -m pip install -q --disable-pip-version-check -r requirements-dev.txt
+[ -f .env ] || { cp .env.example .env; echo ">> Stvorena backend/.env"; }
+
+# --- Baza ---
+# Ako .env koristi lokalni Postgres iz docker-compose.yml, podigni ga.
+# Bez Dockera backend za ovo pokretanje koristi SQLite.
+if grep -q "^DATABASE_URL=.*@localhost:5440/" .env; then
+  echo ">> Podižem lokalnu bazu (Docker)..."
+  if docker compose -f "$ROOT/docker-compose.yml" up -d --wait db; then
+    echo ">> Baza radi na localhost:5440"
+  else
+    echo "!! Docker nije dostupan (je li Docker Desktop pokrenut?). Koristim SQLite."
+    export DATABASE_URL="sqlite:///./robopathfinder.db"
+  fi
 fi
-[ -f .env ] || { cp .env.example .env; echo ">> Stvorena backend/.env (popuni Supabase podatke)"; }
 
 # --- Frontend priprema ---
 cd "$FRONTEND"
-if [ ! -d node_modules ]; then
+# npm nakon instalacije zapiše node_modules/.package-lock.json. Ako je package.json ili
+# package-lock.json noviji (npr. nakon git pulla s novim paketom), instaliraj ponovno.
+if [ ! -f node_modules/.package-lock.json ] \
+  || [ package.json -nt node_modules/.package-lock.json ] \
+  || [ package-lock.json -nt node_modules/.package-lock.json ]; then
   echo ">> Instaliram frontend ovisnosti..."
   npm install
 fi

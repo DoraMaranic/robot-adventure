@@ -1,19 +1,16 @@
 import { notFound } from "next/navigation";
 
 import LevelScreen from "@/components/LevelScreen/LevelScreen";
-import { allLevelParams, getLevel } from "@/game/levels";
+import { getLevel } from "@/game/levels";
 import { tutorialBeforeLevel } from "@/game/tutorials";
-
-export function generateStaticParams() {
-    return allLevelParams();
-}
+import { getPlanet } from "@/lib/api";
 
 export default async function LevelPage({ params }: PageProps<"/planets/[planet]/level/[number]">) {
     const { planet, number } = await params;
     const n = Number(number);
-    const info = getLevel(planet, n);
+    const [info, detail] = await Promise.all([getLevel(planet, n), getPlanet(planet)]);
 
-    if (!info) {
+    if (!info || !detail) {
         notFound();
     }
 
@@ -22,7 +19,7 @@ export default async function LevelPage({ params }: PageProps<"/planets/[planet]
     let next: { href: string; label: string } | null = null;
     if (story !== undefined) {
         next = { href: `/planets/${planet}/tutorial/${story}`, label: "Nova priča 📖" };
-    } else if (getLevel(planet, n + 1)) {
+    } else if (detail.levels.some((level) => level.number === n + 1)) {
         next = { href: `/planets/${planet}/level/${n + 1}`, label: "Sljedeći level →" };
     }
 

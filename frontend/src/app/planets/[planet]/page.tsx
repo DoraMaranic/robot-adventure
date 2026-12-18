@@ -5,37 +5,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Level from "@/components/Level/Level";
 import LandscapeOnly from "@/components/LandscapeOnly/LandscapeOnly";
-import { getLevel } from "@/game/levels";
+import { getPlanet, type PlanetDetail } from "@/lib/api";
 import { getTutorial } from "@/game/tutorials";
-
-const planetMaps = {
-    selo: {
-        name: "Selo",
-        map: "/assets/level_maps/map_selo1.png"
-    },
-    vulkan: {
-        name: "Vulkan",
-        map: "/assets/level_maps/map_vulkan1.png"
-    },
-    dzungla: {
-        name: "Džungla",
-        map: "/assets/level_maps/map_dzungla1.png"
-    },
-    led: {
-        name: "Led",
-        map: "/assets/level_maps/map_led1.png"
-    },
-    dvorac: {
-        name: "Dvorac",
-        map: "/assets/level_maps/map_dvorac1.png"
-    }
-};
-
-export function generateStaticParams() {
-    return Object.keys(planetMaps).map((planet) => ({
-        planet
-    }));
-}
 
 type PageProps = {
     params: Promise<{
@@ -64,20 +35,22 @@ const mapTasks: MapTask[] = [
 ];
 
 /** Postoji li level ili priča za ovo mjesto na mapi. */
-function exists(planet: string, task: MapTask): boolean {
+function exists(planet: PlanetDetail, task: MapTask): boolean {
     return task.type === "level"
-        ? getLevel(planet, task.number) !== undefined
-        : getTutorial(planet, task.number) !== undefined;
+        ? planet.levels.some((level) => level.number === task.number)
+        : getTutorial(planet.slug, task.number) !== undefined;
 }
 
 export default async function LevelMapPage({ params }: PageProps) {
     const { planet } = await params;
 
-    const world = planetMaps[planet as keyof typeof planetMaps];
+    const detail = await getPlanet(planet);
 
-    if (!world) {
+    if (!detail) {
         notFound();
     }
+
+    const world = { name: detail.name, map: `/assets/level_maps/map_${detail.slug}1.png` };
 
     return (
         <LandscapeOnly>
@@ -115,8 +88,8 @@ export default async function LevelMapPage({ params }: PageProps) {
                                 type={task.type}
                                 x={task.x}
                                 y={task.y}
-                                // Otključano je sve što već postoji (leveli i priče u src/game).
-                                locked={!exists(planet, task)}
+                                // Otključano je sve što već postoji (leveli s backenda, priče u src/game).
+                                locked={!exists(detail, task)}
                                 href={`/planets/${planet}/${task.type === "level" ? "level" : "tutorial"}/${task.number}`}
                             />
                         ))}
