@@ -3,6 +3,7 @@ import styles from "./page.module.css";
 import Planet from "@/components/Planet/Planet";
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 const planets = [
@@ -45,6 +46,7 @@ const planets = [
 
 export default function PlanetsPage() {
     const [selectedPlanet, setSelectedPlanet] = useState<number | null>(null);
+    const router = useRouter();
 
     return (
         <div className={styles.planetsPage}>
@@ -97,7 +99,10 @@ export default function PlanetsPage() {
                             image={planet.image}
                             locked={planet.locked}
                             selected={selectedPlanet === planet.id}
-                            onSelect={() => setSelectedPlanet(planet.id)}
+                            onSelect={() => {
+                                setSelectedPlanet(planet.id);
+                                router.push(`/planets/${planet.slug}`);
+                            }}
                         />
                     ))} 
                 </div>

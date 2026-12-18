@@ -15,7 +15,7 @@ $VenvBin = Join-Path $Backend ".venv\Scripts"
 # --- Backend priprema ---
 if (-not (Test-Path (Join-Path $Backend ".venv"))) {
     Write-Host ">> Stvaram Python virtualno okruženje..."
-    python -m venv (Join-Path $Backend ".venv")
+    python3 -m venv (Join-Path $Backend ".venv")
 }
 Write-Host ">> Provjeravam backend ovisnosti..."
 & (Join-Path $VenvBin "python.exe") -m pip install -q --disable-pip-version-check -r (Join-Path $Backend "requirements-dev.txt")

@@ -1,4 +1,5 @@
 import styles from "./Level.module.css";
+import Link from "next/link";
 import { Lock, BookOpen } from "lucide-react";
 
 type LevelProps = {
@@ -7,6 +8,8 @@ type LevelProps = {
     y: number;
     locked: boolean;
     type?: "level" | "tutorial";
+    /** Kamo vodi klik (npr. ekran levela). Bez toga je obični gumb. */
+    href?: string;
 };
 
 export default function Level({
@@ -14,20 +17,37 @@ export default function Level({
     x,
     y,
     locked,
-    type = "level"
+    type = "level",
+    href
 }: LevelProps) {
+    const className = `${styles.level}
+            ${type === "tutorial" ? styles.tutorial : ""}
+            ${locked ? styles.locked : ""}`;
+    const label = `${type === "tutorial" ? "Tutorial" : "Level"} ${number}${locked ? ", zaključan" : ""}`;
+
+    if (href && !locked) {
+        return (
+            <Link
+                href={href}
+                className={className}
+                style={{ left: `${x}%`, top: `${y}%` }}
+                aria-label={label}
+            >
+                {type === "tutorial" ? <BookOpen className={styles.tutorialIcon} /> : number}
+            </Link>
+        );
+    }
+
     return (
         <button
             type="button"
-            className={`${styles.level}
-            ${type === "tutorial" ? styles.tutorial : ""}
-            ${locked ? styles.locked : ""}`}
+            className={className}
             style={{
                 left: `${x}%`,
                 top: `${y}%`
             }}
             disabled={locked}
-            aria-label={`${type === "tutorial" ? "Tutorial" : "Level"} ${number}${locked ? ", zaključan" : ""}`}
+            aria-label={label}
         >
             {type === "tutorial" ? (
                 <BookOpen className={styles.tutorialIcon} />
