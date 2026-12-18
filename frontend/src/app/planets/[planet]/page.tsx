@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Level from "@/components/Level/Level";
 import LandscapeOnly from "@/components/LandscapeOnly/LandscapeOnly";
+import { getLevel } from "@/game/levels";
+import { getTutorial } from "@/game/tutorials";
 
 const planetMaps = {
     selo: {
@@ -61,6 +63,13 @@ const mapTasks: MapTask[] = [
     { id: 9, number: 6, type: "level", x: 94, y: 27 }
 ];
 
+/** Postoji li level ili priča za ovo mjesto na mapi. */
+function exists(planet: string, task: MapTask): boolean {
+    return task.type === "level"
+        ? getLevel(planet, task.number) !== undefined
+        : getTutorial(planet, task.number) !== undefined;
+}
+
 export default async function LevelMapPage({ params }: PageProps) {
     const { planet } = await params;
 
@@ -106,7 +115,9 @@ export default async function LevelMapPage({ params }: PageProps) {
                                 type={task.type}
                                 x={task.x}
                                 y={task.y}
-                                locked={task.id !== 1}
+                                // Otključano je sve što već postoji (leveli i priče u src/game).
+                                locked={!exists(planet, task)}
+                                href={`/planets/${planet}/${task.type === "level" ? "level" : "tutorial"}/${task.number}`}
                             />
                         ))}
                     </div>
