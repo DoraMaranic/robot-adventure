@@ -31,7 +31,27 @@ frontend/           Next.js aplikacija
 
 ## Pokretanje
 
-### Brzo pokretanje (sve odjednom)
+### Docker (sve odjednom)
+
+Potreban je samo **Docker Desktop**. Iz korijena repozitorija:
+
+```powershell
+docker compose up --build
+```
+
+Pokrene bazu (Postgres), backend i frontend:
+
+| Servis | Adresa |
+|--------|--------|
+| Frontend | http://localhost:3000 |
+| Backend (API) | http://localhost:8000/api, dokumentacija na http://localhost:8000/docs |
+| Baza | `localhost:5440` (`robo` / `robo` / `robopathfinder`) |
+
+`docker compose down` gasi sve (baza ostaje u volumenu), a `docker compose down -v` briše i bazu. Nakon promjene koda ponovno pokreni `docker compose up --build`. Za razvoj s automatskim osvježavanjem koristi startup skriptu ispod, ali prije toga ugasi Docker frontend i backend (`docker compose stop frontend backend`) jer zauzimaju iste portove.
+
+U Dockeru frontend dohvaća planete i levele na serveru preko `API_URL=http://backend:8000/api`. Lokalno se koristi `http://localhost:8000/api`.
+
+### Brzo pokretanje (lokalno, s osvježavanjem)
 
 Skripta postavi `.venv`, `node_modules` i `.env` datoteke ako nedostaju, podigne lokalnu bazu u Dockeru, a zatim pokrene backend i frontend. Za bazu mora biti pokrenut **Docker Desktop**. Ako nije, skripta upozori i backend koristi SQLite. `Ctrl+C` gasi backend i frontend, a baza ostaje raditi u pozadini.
 
@@ -123,6 +143,10 @@ Koordinate grida: `x` ide udesno, `y` prema dolje, a `(0, 0)` je gornje lijevo p
 | GET | `/planets/{slug}/levels` | Svi leveli planeta (cijeli grid) |
 | GET | `/planets/{slug}/levels/{number}` | Jedan level po rednom broju, npr. `/planets/selo/levels/2` |
 | GET | `/levels/{id}` | Jedan level po ID-u |
+
+Frontend planete i levele čita s ovih endpointa (`frontend/src/lib/api.ts`). Priče (tutoriali) su zasad u `frontend/src/game/tutorials.ts`.
+
+**Anonimni način:** bez prijave igrač je gost. Može igrati sve, ali mu se ništa ne sprema (ni na backendu ni u pregledniku). Na ekranu planeta vidi oznaku „Gost”, a nakon levela poruku da se rezultat ne sprema. Stanje prijave je u `frontend/src/lib/session.tsx` (`useSession()`).
 
 Novi level dodaješ u `LEVELS` u `backend/app/db/seed.py`. Test provjerava da je svaki level ispravan i da je cilj dostižan.
 

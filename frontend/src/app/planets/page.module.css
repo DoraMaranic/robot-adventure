@@ -109,6 +109,21 @@
     transition: background-color 0.2s ease;
 }
 
+/* Oznaka da igrač nije prijavljen (anonimni način, ništa se ne sprema). */
+.guestBadge {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--turquoise);
+    color: var(--turquoise);
+    font-family: var(--font-nunito);
+    font-weight: 700;
+    font-size: 14px;
+}
+
 .backButton:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
