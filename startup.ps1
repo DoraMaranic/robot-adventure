@@ -15,7 +15,7 @@ $VenvBin = Join-Path $Backend ".venv\Scripts"
 # --- Backend priprema ---
 if (-not (Test-Path (Join-Path $Backend ".venv"))) {
     Write-Host ">> Stvaram Python virtualno okruženje..."
-    python -m venv (Join-Path $Backend ".venv")
+    python3 -m venv (Join-Path $Backend ".venv")
 }
 if (-not (Test-Path (Join-Path $VenvBin "fastapi.exe"))) {
     Write-Host ">> Instaliram backend ovisnosti..."
