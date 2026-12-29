@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import type { Outcome } from "@/game/engine";
+import { useSession } from "@/lib/session";
 
 import styles from "./ResultModal.module.css";
 
@@ -63,6 +64,8 @@ function Confetti() {
 }
 
 export default function ResultModal({ outcome, stars, blocksUsed, optimalBlocks, next, mapHref, onRetry }: Props) {
+  const { isAnonymous } = useSession();
+
   if (outcome !== "success") {
     const { title, text } = FAIL[outcome];
     return (
@@ -107,6 +110,9 @@ export default function ResultModal({ outcome, stars, blocksUsed, optimalBlocks,
           Iskoristio si {blocksUsed} {blocksUsed === 1 ? "blok" : blocksUsed < 5 ? "bloka" : "blokova"}.
           {stars < 3 && ` Može i s ${optimalBlocks}!`}
         </p>
+        {isAnonymous && (
+          <p className={styles.small}>Igraš kao gost, pa se rezultat ne sprema.</p>
+        )}
 
         <div className={styles.actions}>
           <Link href={mapHref} className={`${styles.button} ${styles.secondary}`} aria-label="Mapa levela">

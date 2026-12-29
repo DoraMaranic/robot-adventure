@@ -1,0 +1,61 @@
+# Cijela aplikacija u Dockeru: baza (Postgres), backend (FastAPI) i frontend (Next.js).
+#
+#   docker compose up --build      pokreni sve (frontend: http://localhost:3000)
+#   docker compose up -d db        samo baza, za lokalni razvoj bez Dockera
+#   docker compose down            ugasi (podaci ostaju u volumenu "robo-db-data")
+#   docker compose down -v         ugasi i obriši bazu
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: robopathfinder-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: robo
+      POSTGRES_PASSWORD: robo
+      POSTGRES_DB: robopathfinder
+    ports:
+      # 5440 da se ne sudari s lokalno instaliranim Postgresom (5432+)
+      - "5440:5432"
+    volumes:
+      - robo-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U robo -d robopathfinder"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build: ./backend
+    container_name: robopathfinder-backend
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: docker
+      # Unutar Dockera baza je na "db:5432", ne na localhost:5440.
+      DATABASE_URL: postgresql://robo:robo@db:5432/robopathfinder
+      CORS_ORIGINS: '["http://localhost:3000"]'
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  frontend:
+    build: ./frontend
+    container_name: robopathfinder-frontend
+    restart: unless-stopped
+    environment:
+      # Next server komponente dohvaćaju planete i levele s backenda preko Docker mreže.
+      API_URL: http://backend:8000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  robo-db-data:

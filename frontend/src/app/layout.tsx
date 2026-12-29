@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Nunito, Baloo_2 } from "next/font/google";
 import "./globals.css";
+import { SessionProvider } from "@/lib/session";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="hr"
       className={`${geistSans.variable} ${geistMono.variable} ${nunito.variable} ${baloo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Bez prijave igrač je gost i ništa mu se ne sprema. */}
+        <SessionProvider>{children}</SessionProvider>
+      </body>
     </html>
   );
 }
