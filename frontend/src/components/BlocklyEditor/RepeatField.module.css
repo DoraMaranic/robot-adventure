@@ -1,0 +1,193 @@
+.dialog{
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: min(90vw, 380px);
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    padding: 28px;
+    border: 4px solid var(--turquoise);
+    border-radius: 28px;
+    background: white;
+    color: var(--space-blue);
+    text-align: center;
+    font-family: var(--font-nunito), sans-serif;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2),
+                0 20px 50px rgba(0, 0, 0, 0.35);
+    animation: popIn 0.3s ease-out;
+}
+
+.dialog::backdrop{
+    background: rgba(24, 35, 72, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.title{
+    font-family: var(--font-baloo), sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 22px;
+}
+
+.counter{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.counterButton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 16px;
+    background: var(--turquoise);
+    color: var(--space-blue);
+    font-size: 32px;
+    font-family: var(--font-nunito), sans-serif;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #16887f;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.counterButton:not(:disabled):hover{
+    transform: scale(1.08);
+}
+
+.counterButton:disabled{
+    opacity: 0.4;
+    cursor: default;
+}
+
+.number{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 72px;
+    border-radius: 18px;
+    background: #eef0f7;
+    color: var(--space-blue);
+    font-family: var(--font-baloo), sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+}
+
+.hint{
+    margin: 14px 0 22px;
+    font-size: 15px;
+    font-weight: 700;
+    opacity: 0.65;
+}
+
+.actions{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cancelButton,
+.confirmButton{
+    flex: 1;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-family: var(--font-nunito), sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--space-blue);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.cancelButton{
+    background: #eef0f7;
+    box-shadow: 0 5px 0 #b9c0dd;
+}
+
+.confirmButton{
+    background: var(--yellow);
+    box-shadow: 0 5px 0 #ad7520;
+}
+
+.cancelButton:hover,
+.confirmButton:hover{
+    transform: scale(1.05);
+}
+
+.cancelButton:active,
+.confirmButton:active,
+.counterButton:not(:disabled):active{
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.dialog button:focus-visible{
+    outline: 3px solid var(--space-blue);
+    outline-offset: 3px;
+}
+
+@keyframes popIn{
+    from{
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape){
+    .dialog{
+        width: min(90vw, 340px);
+        padding: 18px 22px;
+        border-radius: 22px;
+    }
+
+    .title{
+        font-size: 26px;
+        margin-bottom: 14px;
+    }
+
+    .counter{
+        gap: 14px;
+    }
+
+    .counterButton{
+        width: 44px;
+        height: 44px;
+        font-size: 28px;
+    }
+
+    .number{
+        width: 76px;
+        height: 58px;
+        font-size: 36px;
+    }
+
+    .hint{
+        font-size: 13px;
+        margin: 10px 0 14px;
+    }
+
+    .cancelButton,
+    .confirmButton{
+        font-size: 14px;
+        padding: 10px 14px;
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .dialog{
+        animation: none;
+    }
+}

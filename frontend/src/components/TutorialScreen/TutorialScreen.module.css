@@ -146,6 +146,7 @@
 }
 
 .board {
+    --map-max-height: 40dvh;
     padding: 14px;
     border-radius: 24px;
     background: rgba(255, 255, 255, 0.18);
@@ -296,4 +297,266 @@
 
 @media (prefers-reduced-motion: reduce) {
     .robiImage, .robiTired, .bubble, .sceneTitle { animation: none; }
+}
+
+
+@media (max-height: 600px) and (orientation: landscape){
+    .page{
+        height: 100dvh;
+        overflow-y: auto;
+    }
+
+    .header{
+        height: 40px;
+    }
+
+    .headerTitle{
+        font-size: 20px;
+        gap: 6px;
+    }
+
+    .lesson{
+        font-size: 13px;
+        margin-top: 6px;
+        padding: 4px 15px;
+        flex-shrink: 0;
+    }
+
+    .laterLesson{
+        display: none;
+    }
+
+    .main{
+        flex: 1;
+        min-height: 0;
+        gap: 6px;
+        padding: 6px 12px 10px;
+    }
+
+    .sceneTitle{
+        font-size: 24px;
+        line-height: 1.2;
+        flex-shrink: 0;
+        text-align: center;
+    }
+
+    .stage{
+        flex: 1;
+        min-height: 170px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 8px 16px;
+        align-items: stretch;
+    }
+
+    .left{
+        display: contents;
+    }
+
+    .board{
+        grid-column: 1;
+        grid-row: 1 / 3;
+        min-height: 0;
+        min-width: 0;
+        padding: 6px;
+        container-type: size;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        --map-max-height: calc(100cqh - 10px);
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+    }
+
+    .robi{
+        grid-column: 2;
+        grid-row: 1;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .robiImage{
+        width: 48px;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    .bubble{
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        line-height: 1.3;
+    }
+
+    .blocks{
+        grid-column: 2;
+        grid-row: 2;
+        width: min(100%, 280px);
+        min-width: 0;
+        min-height: 0;
+        max-height: 100%;
+        padding: 8px;
+        gap: 2px;
+        border-radius: 14px;
+        align-self: start;
+        justify-self: center;
+        overflow-y: auto;
+    }
+
+    .block{
+        font-size: 13px;
+        padding: 3px 10px;
+        line-height: 1.3;
+    }
+
+    .inside{
+        margin: 4px 0 0 10px;
+        gap: 2px;
+    }
+
+    .blockActive{
+        transform: none;
+        box-shadow: inset 0 0 0 3px var(--yellow);
+    }
+
+    .stageWithoutBlocks{
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .stageWithoutBlocks .robi{
+        grid-row: 1 / 3;
+        align-self: center;
+    }
+
+    .nav{
+        gap: 8px;
+        margin-top: 0;
+        flex-shrink: 0;
+    }
+
+    .navButton,
+    .goButton{
+        font-size: 14px;
+        padding: 8px 14px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dots{
+        gap: 6px;
+    }
+
+    .dot,
+    .dotActive{
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (min-height: 601px) and (orientation: landscape){
+    .page{
+        height: 100dvh;
+        overflow-y: auto;
+    }
+
+    .main{
+        flex: 1;
+        min-height: 0;
+        gap: 18px;
+        padding: 15px 4% 25px;
+    }
+
+    .sceneTitle{
+        flex-shrink: 0;
+        text-align: center;
+        font-size: clamp(30px, 3vw, 50px);
+    }
+
+    .stage{
+        flex: 1;
+        display: grid;
+        width: 100%;
+        max-width: 1500px;
+        min-height: 280px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 20px 35px;
+        align-items: stretch;
+    }
+
+    .left{
+        display: contents;
+    }
+
+    .board{
+        grid-column: 1;
+        grid-row: 1 / 3;
+        min-height: 0;
+        min-width: 0;
+        container-type: size;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        --map-max-height: calc(100cqh - 10px);
+        --map-tile-size: clamp(120px, 10vw, 180px);
+    }
+
+    .robi{
+        grid-column: 2;
+        grid-row: 1;
+        align-items: center;
+    }
+
+    .robiImage{
+        width: clamp(70px, 6vw, 110px);
+    }
+
+    .bubble{
+        font-size: clamp(16px, 1.5vw, 24px);
+        line-height: 1.4;
+    }
+
+    .blocks{
+        grid-column: 2;
+        grid-row: 2;
+        width: min(100%, 420px);
+        min-width: 0;
+        min-height: 0;
+        max-height: 100%;
+        justify-self: center;
+        align-self: start;
+        padding: 20px;
+        gap: 5px;
+        overflow-y: auto;
+    }
+
+    .block{
+        font-size: clamp(16px, 1.3vw, 24px);
+        padding: 10px 20px;
+    }
+
+    .stageWithoutBlocks .robi{
+        grid-row: 1 / 3;
+        align-self: center;
+    }
+
+    .nav{
+        flex-shrink: 0;
+        margin-top: 0;
+        gap: 15px;
+    }
+
+    .navButton,
+    .goButton{
+        font-size: clamp(18px, 1.4vw, 24px);
+        padding: 12px 25px;
+    }
+
+    .lesson{
+        flex-shrink: 0;
+    }
 }

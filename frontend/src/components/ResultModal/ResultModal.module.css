@@ -213,3 +213,81 @@
     .starEmpty { opacity: 0.35; }
     .confetti, .rocket { display: none; }
 }
+
+@media (max-height: 600px) and (orientation: landscape){
+    .overlay{
+        padding: 12px;
+        overflow-y: auto;
+        align-items: safe center;
+    }
+
+    .card{
+        width: min(90vw, 460px);
+        padding: 12px 18px 16px;
+        border-radius: 22px;
+        margin: auto;
+    }
+
+    .successCard,
+    .failCard{
+        border-width: 4px;
+    }
+
+    .trophy{
+        width: 55px;
+        margin: 0 auto 4px;
+    }
+
+    .failIcon{
+        width: 50px;
+        margin: 0 auto 4px;
+    }
+
+    .title{
+        font-size: 30px;
+    }
+
+    .text{
+        font-size: 15px;
+        margin: 4px 0 8px;
+    }
+
+    .small{
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .stars{
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+
+    .star{
+        width: 42px;
+    }
+
+    .star:nth-child(2){
+        width: 54px;
+        margin-top: -6px;
+    }
+
+    .actions{
+        gap: 8px;
+    }
+
+    .button{
+        font-size: 14px;
+        padding: 8px 14px;
+        min-height: 40px;
+        justify-content: center;
+    }
+
+    .button img{
+        width: 20px;
+        height: 20px;
+    }
+
+    .rocket{
+        width: 90px;
+    }
+}
