@@ -44,8 +44,13 @@ export default function GameMap({ level, planet, robot, mode }: Props) {
     }
   }
 
+  const mapRatio = level.width / level.height;
+
   return (
-    <div className={styles.map} style={{ maxWidth: `min(100%, ${level.width * 120}px)` }}>
+    <div className={styles.map} style={{
+        maxWidth: `min(100%,calc(${level.width} * var(--map-tile-size, 120px)),calc(var(--map-max-height, ${level.height * 120}px) * ${mapRatio})`
+      }}
+    >
       <div className={styles.grid} style={{ gridTemplateColumns: `repeat(${level.width}, 1fr)` }}>
         {cells}
       </div>

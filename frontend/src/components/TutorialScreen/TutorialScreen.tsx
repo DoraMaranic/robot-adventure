@@ -88,7 +88,9 @@ export default function TutorialScreen({ tutorial, planet }: Props) {
       </header>
 
       {/* Poruka na vrhu: što učimo */}
-      <p className={styles.lesson}>{tutorial.lesson}</p>
+      <p className={`${styles.lesson} ${sceneIndex !== 0 ? styles.laterLesson : ""}`}>
+        {tutorial.lesson}
+      </p>
 
       <main className={styles.main}>
         <h2 key={`t${sceneIndex}`} className={styles.sceneTitle}>

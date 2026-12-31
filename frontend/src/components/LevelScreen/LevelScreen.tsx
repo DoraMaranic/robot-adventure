@@ -134,7 +134,10 @@ export default function LevelScreen({ info, planet, number, next }: Props) {
         <section className={styles.editor}>
           <p className={styles.editorTitle}>Složi blokove za Robija</p>
           <div className={styles.editorArea}>
-            <BlocklyEditor onReady={(fn) => (getProgram.current = fn)} />
+                      <BlocklyEditor
+              fillAvailableSpace
+              onReady={(fn) => (getProgram.current = fn)}
+          />
             {/* Dok Robi hoda, blokovi se ne mogu mijenjati. */}
             {playing && <div className={styles.editorLock} />}
           </div>

@@ -31,7 +31,7 @@ export const BLOCKS = [
   {
     type: "robot_repeat",
     message0: "ponovi %1 puta",
-    args0: [{ type: "field_number", name: "TIMES", value: 3, min: 1, max: 10 }],
+    args0: [{ type: "field_robot_repeat", name: "TIMES", value: 3, min: 1, max: 10, precision: 1 }],
     message1: "%1",
     args1: [{ type: "input_statement", name: "DO" }],
     previousStatement: null,
